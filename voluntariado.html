@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscando el Cambio · Voluntariado y donaciones</title>
+<meta name="description" content="Participa como voluntario o donante para impulsar la inclusión.">
+<style>
+:root{
+  --bg:#ffffff; --fg:#0b0b0b; --muted:#5b5b5b; --brand:#005bbb; --brand-2:#00a389; --surface:#f4f6f8; --focus:#ffb703; --maxw:72rem; --radius:16px;
+  --hero:url("https://picsum.photos/seed/voluntariado/1600/900");
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b0b0b; --fg:#f0f0f0; --muted:#c9c9c9; --surface:#151617; }
+}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;background:var(--bg);color:var(--fg);line-height:1.6}
+a{color:var(--brand)}
+.header{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+.container{max-width:var(--maxw);margin-inline:auto;padding:1rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none}
+.brand img{height:44px;width:auto}
+.nav{list-style:none;display:flex;gap:.5rem;margin:0;padding:0}
+.nav a{color:#fff;text-decoration:none;padding:.5rem .75rem;border-radius:999px;background:rgba(255,255,255,.15)}
+.nav a:hover{background:rgba(255,255,255,.3)}
+.hero{min-height:50vh;display:grid;align-items:center;background:
+linear-gradient(90deg,rgba(0,91,187,.85),rgba(0,163,137,.75)),
+var(--hero) center/cover no-repeat;color:#fff}
+.hero h1{font-size:clamp(2rem,3vw + 1rem,3rem);margin:.25rem 0}
+.btn{display:inline-block;border:0;border-radius:12px;padding:.85rem 1.1rem;font-weight:800;background:#fff;color:#0b0b0b;text-decoration:none}
+.section{padding:2rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:1rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:700;margin-bottom:.25rem}
+.field input,.field textarea{width:100%;padding:.75rem;border:1px solid #c9c9c9;border-radius:12px}
+footer{background:#0b0b0b;color:#fff;margin-top:2rem;padding:1rem 0}
+footer a{color:#00d0ae}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido" style="position:absolute;left:-9999px">Saltar al contenido</a>
+
+<header class="header" role="banner">
+  <div class="container topbar">
+    <a class="brand" href="index.html">
+      <img src="https://i.imgur.com/HgOzMhF.png" alt="Logo Buscando el Cambio">
+      <strong>Buscando el Cambio</strong>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav">
+        <li><a href="programas.html">Programas</a></li>
+        <li><a aria-current="page" href="voluntariado.html">Voluntariado</a></li>
+      </ul>
+    </nav>
+  </div>
+  <section class="hero">
+    <div class="container">
+      <h1>Voluntariado y donaciones</h1>
+      <p>Tu apoyo acelera la formación, el acceso a crédito, la vivienda y las redes de cuidado.</p>
+      <a class="btn" href="#unete">Quiero participar</a>
+    </div>
+  </section>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section id="unete" class="section">
+    <div class="container grid">
+      <div class="card">
+        <h2>Formas de apoyar</h2>
+        <ul>
+          <li>Mentoría técnica o de negocio</li>
+          <li>Prácticas empresariales / bolsas de empleo</li>
+          <li>Donación para becas o herramientas</li>
+          <li>Apoyo en guarderías y comedores</li>
+        </ul>
+      </div>
+
+      <form class="card" aria-label="Formulario de voluntariado" novalidate>
+        <h2>Déjanos tus datos</h2>
+        <div class="field">
+          <label for="v-nombre">Nombre *</label>
+          <input id="v-nombre" required aria-required="true" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="v-email">Email *</label>
+          <input id="v-email" type="email" required aria-required="true" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="v-mensaje">Cómo te gustaría apoyar *</label>
+          <textarea id="v-mensaje" rows="5" required aria-required="true"></textarea>
+        </div>
+        <button class="btn" type="submit">Enviar</button>
+        <div class="error" role="alert" aria-live="assertive" hidden>Completa Nombre, Email y Mensaje.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="container">
+    <a href="index.html" style="color:#00d0ae">← Volver al inicio</a>
+    <div><small>© 2025 Buscando el Cambio</small></div>
+  </div>
+</footer>
+
+<script>
+// Validación accesible simple
+document.addEventListener('submit', function(ev){
+  const form = ev.target.closest('form');
+  if(!form) return;
+  const req = form.querySelectorAll('[required]');
+  let ok = true;
+  req.forEach(el => { if(!el.value.trim()){ ok=false; el.setAttribute('aria-invalid','true'); el.focus(); }});
+  const alert = form.querySelector('[role="alert"]');
+  if(!ok){ ev.preventDefault(); if(alert){ alert.hidden=false; alert.textContent='Completa Nombre, Email y Mensaje.'; } }
+});
+</script>
+</body>
+</html>

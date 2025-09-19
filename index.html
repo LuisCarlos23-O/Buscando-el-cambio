@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscando el Cambio · Inicio</title>
+<meta name="description" content="Modelo de negocio inclusivo: capacitación, microcréditos, vivienda y redes comunitarias.">
+<style>
+:root{
+  --bg:#ffffff; --fg:#0b0b0b; --muted:#5b5b5b; --brand:#005bbb; --brand-2:#00a389; --surface:#f4f6f8; --focus:#ffb703;
+  --maxw:72rem; --radius:16px;
+  --hero-img:url("https://picsum.photos/seed/comunidad/1600/900");
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b0b0b; --fg:#f0f0f0; --muted:#c9c9c9; --surface:#151617; }
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;background:var(--bg);color:var(--fg);line-height:1.6}
+a{color:#fff;text-decoration:none}
+a:focus,button:focus{outline:4px solid var(--focus);outline-offset:2px}
+.container{max-width:var(--maxw);margin-inline:auto;padding:1rem}
+.header{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none}
+.brand img{height:48px;width:auto;display:block}
+.nav{list-style:none;display:flex;gap:.5rem;margin:0;padding:0}
+.nav a{padding:.5rem .75rem;border-radius:999px;background:rgba(255,255,255,.15)}
+.nav a:hover{background:rgba(255,255,255,.3)}
+.hero{min-height:64vh;display:grid;align-items:center;background:
+linear-gradient(90deg,rgba(0,91,187,.85),rgba(0,163,137,.75)),
+var(--hero-img) center/cover no-repeat;color:#fff}
+.hero h1{font-size:clamp(2rem,3.5vw + 1rem,3.6rem);margin:.25rem 0}
+.hero p{max-width:60ch;font-size:clamp(1rem,.8vw + .9rem,1.25rem)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.btn{display:inline-block;border:0;border-radius:12px;padding:.85rem 1.1rem;font-weight:800}
+.btn.primary{background:#fff;color:#0b0b0b}
+.btn.secondary{background:rgba(255,255,255,.18)}
+.section{padding:2.5rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid rgba(0,0,0,.08);border-radius:var(--radius);overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.card .content{padding:1rem}
+footer{background:#0b0b0b;color:#fff;margin-top:2rem;padding:1rem 0}
+footer a{color:#00d0ae}
+<!-- FIX layout y tamaño de imágenes para "Quiénes somos" y "Nuestro objetivo" -->
+<style>
+  /* 1) Grid de 2 columnas en pantallas grandes; 1 columna en móvil */
+  #quienes-somos .split-inner,
+  #nuestro-objetivo .split-inner{
+    display: grid !important;
+    gap: 1rem !important;
+    align-items: center !important;
+    grid-template-columns: 1fr !important;     /* móvil */
+  }
+  @media (min-width: 900px){
+    #quienes-somos .split-inner,
+    #nuestro-objetivo .split-inner{
+      grid-template-columns: 1fr 1fr !important;   /* desktop */
+    }
+  }
+
+  /* 2) Imágenes sin estirarse y con tope de altura */
+  #quienes-somos .split-media img,
+  #nuestro-objetivo .split-media img{
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;           /* evita la “imagen gigante” */
+    max-height: 360px !important;      /* ajústalo: 320–420px según gusto */
+    object-fit: cover !important;
+    border-radius: 16px !important;
+  }
+
+  /* (Opcional) proporción 16:9 si el navegador lo soporta */
+  @supports (aspect-ratio: 16/9){
+    #quienes-somos .split-media img,
+    #nuestro-objetivo .split-media img{
+      aspect-ratio: 16 / 9;
+      max-height: none !important;
+    }
+  }
+  /* ===== Tarjetas tipo "Contáctanos" para info ===== */
+.info-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.info-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:16px;
+  overflow:hidden;                /* redondeado también en la imagen */
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.info-card .cover{
+  width:100%;
+  height: 220px;                  /* alto de la imagen */
+  object-fit: cover;              /* recorte elegante */
+  display:block;
+}
+
+.info-card .body{
+  padding: 1rem;
+}
+
+.info-card h2{
+  margin: 0 0 .25rem;
+}
+
+
+</style>
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido" style="position:absolute;left:-9999px">Saltar al contenido</a>
+
+<header class="header" role="banner">
+  <div class="container topbar">
+    <a class="brand" href="index.html" aria-label="Inicio">
+  <img src="https://i.imgur.com/HgOzMhF.png"
+       alt="Logo Buscando el Cambio"
+       style="height:100px; width:auto; display:block; max-height:none;">
+  <strong>Buscando el Cambio</strong>
+</a>
+
+    <nav aria-label="Principal">
+      <ul class="nav">
+        <li><a href="#quienes">Quiénes somos</a></li>
+        <li><a href="#objetivo">Nuestro objetivo</a></li>
+        <li><a href="programas.html">Programas</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="hero">
+  <div class="container hero-content">
+    <h1>Buscando el Cambio: Nuevos Horizontes</h1>
+    <h2 class="hero-subtitle">Cambiando vidas con oportunidades reales</h2>
+    <p>
+      Impulsamos la autonomía de personas en situación de vulnerabilidad mediante 
+      capacitación práctica, microcréditos accesibles, vivienda digna y redes comunitarias de apoyo.
+    </p>
+    <div class="cta-buttons">
+      <a href="programas.html" class="btn">Conoce nuestros programas</a>
+      <a href="voluntariado.html" class="btn secondary">Súmate como voluntario</a>
+    </div>
+  </div>
+</section>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- QUIÉNES SOMOS y NUESTRO OBJETIVO como tarjetas -->
+<section class="section" id="sobre-nosotros" aria-labelledby="sobre-nosotros-t">
+  <div class="container">
+    <h2 id="sobre-nosotros-t" class="sr-only">Sobre nosotros</h2>
+
+    <div class="info-grid">
+      <!-- Quiénes somos -->
+      <article class="info-card" id="quienes-somos" aria-labelledby="quienes-somos-t">
+        <img class="cover" src="https://picsum.photos/seed/quienes/1600/900"
+             alt="Equipo colaborando en un taller comunitario">
+        <div class="body">
+          <h2 id="quienes-somos-t">¿Quiénes somos?</h2>
+          <p>
+            Somos <strong>Buscando el Cambio: Nuevos Horizontes</strong>, una iniciativa social que impulsa
+            la inclusión y la igualdad de oportunidades. Creemos que cada persona merece aprender,
+            trabajar y vivir con dignidad, sin importar sus circunstancias.
+          </p>
+          <p>
+            A través de <em>capacitación, microcréditos, vivienda digna y redes comunitarias</em>,
+            acompañamos procesos reales de transformación personal y familiar.
+          </p>
+        </div>
+      </article>
+
+      <!-- Nuestro objetivo -->
+      <article class="info-card" id="nuestro-objetivo" aria-labelledby="objetivo-t">
+        <img class="cover" src="https://picsum.photos/seed/objetivo/1600/900"
+             alt="Planeación de metas y objetivos">
+        <div class="body">
+          <h2 id="objetivo-t">Nuestro objetivo</h2>
+          <p>
+            Impulsar la <strong>autonomía y el bienestar</strong> de personas en situación de vulnerabilidad
+            con soluciones prácticas y sostenibles. Reducimos brechas sociales promoviendo
+            trabajo digno, vivienda segura y una red comunitaria sólida.
+          </p>
+          <p>
+            Medimos resultados con indicadores claros y mejoramos continuamente con base en evidencia,
+            para que cada apoyo se traduzca en oportunidades reales.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+  <section class="section" id="contacto" aria-labelledby="contacto-t">
+    <div class="container cards">
+      <div class="card">
+        <img src="https://picsum.photos/seed/contacto/1600/900" alt="Atención y contacto">
+        <div class="content">
+          <h2 id="contacto-t">Contáctanos</h2>
+          <p><strong>Correo:</strong> <a href="mailto:contacto@nuevoshorizontes.org"
+   style="color:#000; font-weight:600; text-decoration:none;">
+  contacto@nuevoshorizontes.org
+</a>
+<br>
+             <strong>Tel:</strong> 614-000-0000</p>
+          <p>Horario: Lun–Vie, 9:00–18:00 · Chihuahua, MX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer role="contentinfo">
+  <div class="container">
+    <small>© 2025 Buscando el Cambio: Nuevos Horizontes</small>
+  </div>
+</footer>
+</body>
+</html>
+
